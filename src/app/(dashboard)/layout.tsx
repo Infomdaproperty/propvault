@@ -18,7 +18,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const hasAccess = isAdmin || isActive || isTrialing
 
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <Nav />
       {!hasAccess && (
         <div className="bg-red-500/10 border-b border-red-500/20 px-6 py-3 text-center">
@@ -30,7 +30,16 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </span>
         </div>
       )}
-      <main className="max-w-7xl mx-auto px-6 py-8">{children}</main>
+      <main className="flex-1 max-w-7xl mx-auto px-6 py-8 w-full">{children}</main>
+      <footer className="border-t border-white/[0.06] py-4 mt-8">
+        <p className="text-center text-xs text-[#94a3b8]">
+          <span className="text-white font-semibold">Prop</span><span className="text-[#f97316] font-semibold">Vault</span>
+          {" "}&mdash; built and managed by{" "}
+          <a href="https://mdaproperty.co.uk" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+            MDA Property Solutions Ltd
+          </a>
+        </p>
+      </footer>
     </div>
   )
 }

@@ -17,6 +17,7 @@ export async function POST(req: Request) {
   const existing = await prisma.user.findUnique({ where: { email } })
   if (existing) return NextResponse.json({ error: "Email already registered." }, { status: 409 })
   const passwordHash = await bcrypt.hash(password, 12)
-  await prisma.user.create({ data: { name, email, passwordHash, role: "LANDLORD" } })
+  const trialEndsAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000)
+  await prisma.user.create({ data: { name, email, passwordHash, role: "LANDLORD", trialEndsAt } })
   return NextResponse.json({ ok: true }, { status: 201 })
 }

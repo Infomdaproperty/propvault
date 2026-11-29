@@ -32,12 +32,20 @@ export default function Nav() {
           {l.label}
         </Link>
       ))}
-      <button
-        onClick={() => signOut({ callbackUrl: "/sign-in" })}
-        className="ml-auto text-sm text-[#94a3b8] hover:text-[#e2e8f0] transition-colors"
-      >
-        Sign out
-      </button>
+      <div className="ml-auto flex items-center gap-4">
+        <Link
+          href="/billing"
+          className={`text-sm transition-colors ${pathname === "/billing" ? "text-[#f97316] font-semibold" : "text-[#94a3b8] hover:text-[#e2e8f0]"}`}
+        >
+          Billing
+        </Link>
+        <button
+          onClick={() => signOut({ callbackUrl: "/sign-in" })}
+          className="text-sm text-[#94a3b8] hover:text-[#e2e8f0] transition-colors"
+        >
+          Sign out
+        </button>
+      </div>
     </nav>
   )
 }

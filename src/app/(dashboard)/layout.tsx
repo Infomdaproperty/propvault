@@ -9,12 +9,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { subscriptionStatus: true, trialEndsAt: true },
+    select: { role: true, subscriptionStatus: true, trialEndsAt: true },
   })
 
+  const isAdmin = user?.role === "ADMIN"
   const isActive = user?.subscriptionStatus === "active"
   const isTrialing = user?.trialEndsAt ? new Date(user.trialEndsAt) > new Date() : false
-  const hasAccess = isActive || isTrialing
+  const hasAccess = isAdmin || isActive || isTrialing
 
   return (
     <div>

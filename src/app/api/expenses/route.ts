@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/db"
+import { requireAccess } from "@/lib/access"
 import { z } from "zod"
 
 const schema = z.object({
@@ -24,20 +25,20 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: "Unauthorised" }, { status: 401 })
+  const { userId, error } = await requireAccess()
+  if (error) return error
   const body = await req.json()
   const parsed = schema.safeParse(body)
   if (!parsed.success) return NextResponse.json({ error: "Invalid input." }, { status: 400 })
   const { propertyId, category, amount, date, description, photoUrl } = parsed.data
   const property = await prisma.property.findFirst({
-    where: { id: propertyId, landlordId: session.user.id },
+    where: { id: propertyId, landlordId: userId },
   })
   if (!property) return NextResponse.json({ error: "Property not found." }, { status: 404 })
   const expense = await prisma.expense.create({
     data: {
       propertyId,
-      landlordId: session.user.id,
+      landlordId: userId,
       category,
       amount,
       date: new Date(date),

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/db"
+import { requireAccess } from "@/lib/access"
 import { z } from "zod"
 
 const updateSchema = z.object({
@@ -27,14 +28,15 @@ export async function GET(req: Request) {
 }
 
 export async function PATCH(req: Request) {
+  const { error } = await requireAccess()
+  if (error) return error
   const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: "Unauthorised" }, { status: 401 })
   const body = await req.json()
   const parsed = updateSchema.safeParse(body)
   if (!parsed.success) return NextResponse.json({ error: "Invalid input." }, { status: 400 })
   const { id, status, expiryDate, notes } = parsed.data
   const item = await prisma.complianceItem.findFirst({
-    where: { id, property: { landlordId: session.user.id } },
+    where: { id, property: { landlordId: session!.user!.id! } },
   })
   if (!item) return NextResponse.json({ error: "Not found" }, { status: 404 })
   const updated = await prisma.complianceItem.update({

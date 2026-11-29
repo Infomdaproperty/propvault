@@ -148,3 +148,10 @@ model Expense {
   landlordId String
   landlord   User   @relation(fields: [landlordId], references: [id])
 }
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  email     String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}

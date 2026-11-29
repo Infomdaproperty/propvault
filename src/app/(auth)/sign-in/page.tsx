@@ -56,6 +56,11 @@ export default function SignInPage() {
                 className="w-full bg-[#0d1a2d] border border-white/10 rounded-[8px] px-3 py-2.5 text-sm text-[#e2e8f0] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#f97316]/50 focus:ring-1 focus:ring-[#f97316]/30 transition-colors"
               />
             </div>
+            <div className="flex justify-end -mt-2">
+              <Link href="/forgot-password" className="text-xs text-[#94a3b8] hover:text-[#f97316] transition-colors">
+                Forgot password?
+              </Link>
+            </div>
             {error && <p className="text-red-400 text-sm">{error}</p>}
             <button
               type="submit"

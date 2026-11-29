@@ -1,0 +1,28 @@
+import { NextResponse } from "next/server"
+import { prisma } from "@/lib/db"
+import bcrypt from "bcryptjs"
+import { z } from "zod"
+
+const schema = z.object({
+  token: z.string().min(1),
+  password: z.string().min(8),
+})
+
+export async function POST(req: Request) {
+  const body = await req.json()
+  const parsed = schema.safeParse(body)
+  if (!parsed.success) return NextResponse.json({ error: "Invalid input." }, { status: 400 })
+
+  const { token, password } = parsed.data
+  const record = await prisma.passwordResetToken.findUnique({ where: { token } })
+
+  if (!record || record.expiresAt < new Date()) {
+    return NextResponse.json({ error: "Link expired or invalid." }, { status: 400 })
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12)
+  await prisma.user.update({ where: { email: record.email }, data: { passwordHash } })
+  await prisma.passwordResetToken.delete({ where: { token } })
+
+  return NextResponse.json({ ok: true })
+}

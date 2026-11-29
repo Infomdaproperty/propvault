@@ -5,8 +5,23 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 export const metadata: Metadata = {
-  title: "PropVault",
-  description: "Property management for UK landlords",
+  metadataBase: new URL("https://mypropvault.co.uk"),
+  title: { default: "PropVault", template: "%s | PropVault" },
+  description: "Property management software for UK landlords. Track compliance, tenants, and expenses in one place.",
+  keywords: ["property management", "UK landlord", "compliance tracking", "rental software", "HMO software"],
+  openGraph: {
+    title: "PropVault",
+    description: "Property management software for UK landlords.",
+    url: "https://mypropvault.co.uk",
+    siteName: "PropVault",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "PropVault",
+    description: "Property management software for UK landlords.",
+  },
+  robots: { index: true, follow: true },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

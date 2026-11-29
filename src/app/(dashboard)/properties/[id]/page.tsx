@@ -2,6 +2,7 @@ import { auth } from "@/auth"
 import { prisma } from "@/lib/db"
 import { notFound } from "next/navigation"
 import Link from "next/link"
+import { PropertyActions } from "@/components/property-actions"
 
 function ragColour(status: string) {
   if (status === "GREEN") return "bg-green-500/15 text-green-400 border border-green-500/20"
@@ -35,9 +36,10 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
           <h1 className="text-2xl font-bold text-white mt-1">{property.address}</h1>
           <p className="text-[#94a3b8] text-sm">
             {property.type.replace(/_/g, " ")}, {property.rooms} {property.rooms === 1 ? "room" : "rooms"}
+            {property.archived && <span className="ml-2 text-amber-400 text-xs font-medium">(Archived)</span>}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap justify-end">
           <Link
             href={`/properties/${id}/edit`}
             className="border border-white/10 text-[#94a3b8] hover:text-[#e2e8f0] hover:border-white/20 rounded-[8px] px-4 py-2 text-sm transition-colors"
@@ -50,6 +52,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
           >
             Add tenant
           </Link>
+          <PropertyActions id={id} archived={property.archived} />
         </div>
       </div>
 

@@ -2,6 +2,7 @@ import { auth } from "@/auth"
 import { prisma } from "@/lib/db"
 import Link from "next/link"
 import Image from "next/image"
+import { DeleteButton } from "@/components/delete-button"
 
 export default async function ExpensesPage() {
   const session = await auth()
@@ -54,11 +55,12 @@ export default async function ExpensesPage() {
                     <p className="text-sm text-[#94a3b8]">{e.property.address}</p>
                     {e.description && <p className="text-sm text-[#94a3b8] mt-0.5">{e.description}</p>}
                   </div>
-                  <div className="text-right ml-4 flex-shrink-0">
+                  <div className="text-right ml-4 flex-shrink-0 flex flex-col items-end gap-2">
                     <p className="font-bold text-white">&pound;{Number(e.amount).toFixed(2)}</p>
-                    <p className="text-xs text-[#94a3b8] mt-0.5">
+                    <p className="text-xs text-[#94a3b8]">
                       {new Date(e.date).toLocaleDateString("en-GB")}
                     </p>
+                    <DeleteButton id={e.id} type="expense" />
                   </div>
                 </div>
               </div>

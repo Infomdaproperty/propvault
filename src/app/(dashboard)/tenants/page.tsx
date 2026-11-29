@@ -1,6 +1,7 @@
 import { auth } from "@/auth"
 import { prisma } from "@/lib/db"
 import Link from "next/link"
+import { DeleteButton } from "@/components/delete-button"
 
 export default async function TenantsPage() {
   const session = await auth()
@@ -36,17 +37,18 @@ export default async function TenantsPage() {
                   <p className="text-sm text-[#94a3b8]">{t.tenant.email}</p>
                   {t.tenant.phone && <p className="text-sm text-[#94a3b8]">{t.tenant.phone}</p>}
                 </div>
-                <div className="text-right text-sm">
+                <div className="text-right text-sm flex flex-col items-end gap-2">
                   <Link
                     href={`/properties/${t.property.id}`}
                     className="font-medium text-[#f97316] hover:text-[#ea6a08] transition-colors"
                   >
                     {t.property.address}
                   </Link>
-                  <p className="text-[#94a3b8] mt-0.5 text-xs">
+                  <p className="text-[#94a3b8] text-xs">
                     From {new Date(t.startDate).toLocaleDateString("en-GB")}
                     {t.endDate ? ` to ${new Date(t.endDate).toLocaleDateString("en-GB")}` : " (ongoing)"}
                   </p>
+                  <DeleteButton id={t.id} type="tenancy" />
                 </div>
               </div>
             </div>

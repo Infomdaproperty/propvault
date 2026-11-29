@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --navy:          #0d1a2d;
+  --navy2:         #152235;
+  --navy3:         #1e3045;
+  --orange:        #f97316;
+  --orange-hover:  #ea6a08;
+  --text:          #e2e8f0;
+  --muted:         #94a3b8;
+  --border:        rgba(255, 255, 255, 0.08);
+  --success:       #22c55e;
+  --radius:        10px;
+}
+
+@theme inline {
+  --color-background: var(--navy);
+  --color-foreground: var(--text);
+}
+
+body {
+  background-color: var(--navy);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, select, textarea {
+  color-scheme: dark;
+}

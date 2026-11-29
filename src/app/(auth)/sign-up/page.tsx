@@ -64,6 +64,12 @@ export default function SignUpPage() {
               {loading ? "Creating account..." : "Create account"}
             </button>
           </form>
+          <p className="text-xs text-[#94a3b8] text-center mt-4">
+            By creating an account you agree to our{" "}
+            <Link href="/terms" className="text-[#f97316] hover:underline">Terms of Service</Link>
+            {" "}and{" "}
+            <Link href="/privacy" className="text-[#f97316] hover:underline">Privacy Policy</Link>.
+          </p>
           <p className="mt-5 text-sm text-[#94a3b8] text-center">
             Already have an account?{" "}
             <Link href="/sign-in" className="text-[#f97316] hover:text-[#ea6a08] font-medium transition-colors">

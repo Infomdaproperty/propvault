@@ -67,32 +67,32 @@ export default async function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
             {
-              icon: "🏠",
+              icon: "ðŸ ",
               title: "Property portfolio",
               body: "Add unlimited properties. Each gets its own compliance dashboard, tenant list and expense tracker.",
             },
             {
-              icon: "👤",
+              icon: "ðŸ‘¤",
               title: "Tenant management",
               body: "Record tenancy details, start and end dates, and link tenants to their property in seconds.",
             },
             {
-              icon: "✅",
+              icon: "âœ…",
               title: "Compliance tracking",
               body: "RAG-status alerts for Gas Safety, EICR, EPC, PAT, Fire Alarm and Legionella. Email reminders at 60, 30 and 7 days.",
             },
             {
-              icon: "£",
+              icon: "Â£",
               title: "Expense tracking",
               body: "Log maintenance, insurance, mortgage and letting fees. Attach receipt photos for your records.",
             },
             {
-              icon: "🔧",
+              icon: "ðŸ”§",
               title: "Trades management",
               body: "Keep a list of your trusted contractors and tradespeople, with contact details and trade.",
             },
             {
-              icon: "📧",
+              icon: "ðŸ“§",
               title: "Email alerts",
               body: "Automatic reminders before compliance certificates expire, so nothing slips through.",
             },
@@ -207,6 +207,8 @@ export default async function Home() {
             <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
             <Link href="/sign-in" className="hover:text-white transition-colors">Sign in</Link>
             <Link href="/sign-up" className="hover:text-white transition-colors">Sign up</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
           </div>
         </div>
       </footer>
